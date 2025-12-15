@@ -1,0 +1,278 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.game-container {
+    background: rgba(255, 255, 255, 0.95);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    text-align: center;
+    max-width: 1000px;
+    width: 100%;
+}
+
+h1 {
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    font-size: 2rem;
+}
+
+h2 {
+    color: #1a1a2e;
+    margin-bottom: 20px;
+    font-size: 1.5rem;
+}
+
+/* Mode Selection */
+.mode-select {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.mode-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 20px 40px;
+    border: none;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+    color: white;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    max-width: 350px;
+}
+
+.mode-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 30px rgba(52, 152, 219, 0.4);
+}
+
+.mode-title {
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+.mode-desc {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* Game Area */
+.game-area {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.stats-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.stat {
+    font-size: 1.2rem;
+    color: #2c3e50;
+    font-weight: 600;
+}
+
+.timer {
+    color: #e74c3c;
+}
+
+.quit-btn {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 8px;
+    background: #95a5a6;
+    color: white;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quit-btn:hover {
+    background: #7f8c8d;
+}
+
+/* Input Area */
+.input-area {
+    position: relative;
+}
+
+#capital-input {
+    width: 100%;
+    padding: 15px 20px;
+    font-size: 1.2rem;
+    border: 3px solid #3498db;
+    border-radius: 10px;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+#capital-input:focus {
+    border-color: #2980b9;
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.3);
+}
+
+.hint {
+    margin-top: 10px;
+    font-size: 1rem;
+    color: #27ae60;
+    min-height: 24px;
+    font-weight: 600;
+}
+
+/* Map Container */
+.map-container {
+    background: #e8f4f8;
+    border-radius: 15px;
+    padding: 20px;
+    overflow: hidden;
+}
+
+#europe-map {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+}
+
+.country {
+    fill: #bdc3c7;
+    stroke: #7f8c8d;
+    stroke-width: 1;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.country:hover {
+    fill: #95a5a6;
+}
+
+.country.found {
+    fill: #27ae60;
+    stroke: #1e8449;
+}
+
+.country.highlighted {
+    fill: #f39c12;
+    stroke: #d68910;
+}
+
+/* Countries List */
+.countries-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    max-height: 150px;
+    overflow-y: auto;
+}
+
+.country-tag {
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    background: #ecf0f1;
+    color: #7f8c8d;
+    transition: all 0.3s ease;
+}
+
+.country-tag.found {
+    background: #27ae60;
+    color: white;
+}
+
+/* Results */
+.results {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 40px;
+}
+
+.final-score {
+    font-size: 1.5rem;
+    color: #2c3e50;
+}
+
+.final-score span {
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.final-time {
+    font-size: 1.3rem;
+    color: #3498db;
+}
+
+/* Scrollbar */
+.countries-list::-webkit-scrollbar {
+    width: 8px;
+}
+
+.countries-list::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 10px;
+}
+
+.countries-list::-webkit-scrollbar-thumb {
+    background: #bdc3c7;
+    border-radius: 10px;
+}
+
+.countries-list::-webkit-scrollbar-thumb:hover {
+    background: #95a5a6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .game-container {
+        padding: 15px;
+    }
+
+    h1 {
+        font-size: 1.5rem;
+    }
+
+    .stats-bar {
+        justify-content: center;
+    }
+
+    #capital-input {
+        font-size: 1rem;
+        padding: 12px 15px;
+    }
+
+    .country-tag {
+        font-size: 0.75rem;
+        padding: 4px 10px;
+    }
+}

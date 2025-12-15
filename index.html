@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>European Capitals Quiz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="game-container">
+        <h1>European Capitals Quiz</h1>
+
+        <div class="mode-select" id="mode-select">
+            <h2>Select Game Mode</h2>
+            <button class="mode-btn" id="free-play-btn">
+                <span class="mode-title">Free Play</span>
+                <span class="mode-desc">No time limit - learn at your own pace</span>
+            </button>
+            <button class="mode-btn" id="timed-btn">
+                <span class="mode-title">Timed Mode</span>
+                <span class="mode-desc">Complete all capitals as fast as you can</span>
+            </button>
+        </div>
+
+        <div class="game-area" id="game-area" style="display: none;">
+            <div class="stats-bar">
+                <div class="stat">
+                    <span id="score">0</span> / <span id="total">0</span> Countries
+                </div>
+                <div class="stat timer" id="timer-display" style="display: none;">
+                    Time: <span id="timer">0:00</span>
+                </div>
+                <button class="quit-btn" id="quit-btn">Quit</button>
+            </div>
+
+            <div class="input-area">
+                <input type="text" id="capital-input" placeholder="Type a capital city..." autocomplete="off">
+                <div class="hint" id="hint"></div>
+            </div>
+
+            <div class="map-container">
+                <svg id="europe-map" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Iceland -->
+                    <path id="iceland" class="country" d="M 85 95 L 115 85 L 140 90 L 145 105 L 130 120 L 100 125 L 80 115 Z"/>
+
+                    <!-- Norway -->
+                    <path id="norway" class="country" d="M 270 40 L 290 35 L 310 50 L 300 80 L 285 120 L 270 160 L 255 180 L 250 160 L 260 120 L 265 80 Z"/>
+
+                    <!-- Sweden -->
+                    <path id="sweden" class="country" d="M 300 80 L 320 70 L 340 90 L 335 140 L 320 180 L 300 200 L 290 180 L 285 140 L 285 120 L 300 80 Z"/>
+
+                    <!-- Finland -->
+                    <path id="finland" class="country" d="M 340 50 L 370 45 L 390 70 L 385 120 L 370 160 L 345 170 L 335 140 L 340 90 Z"/>
+
+                    <!-- Russia (European part) -->
+                    <path id="russia" class="country" d="M 390 70 L 500 50 L 550 80 L 580 150 L 560 250 L 500 300 L 450 320 L 420 280 L 400 230 L 380 180 L 370 160 L 385 120 Z"/>
+
+                    <!-- Estonia -->
+                    <path id="estonia" class="country" d="M 355 170 L 385 165 L 390 185 L 360 190 Z"/>
+
+                    <!-- Latvia -->
+                    <path id="latvia" class="country" d="M 355 190 L 390 185 L 395 210 L 360 215 Z"/>
+
+                    <!-- Lithuania -->
+                    <path id="lithuania" class="country" d="M 355 215 L 395 210 L 400 240 L 360 245 Z"/>
+
+                    <!-- Belarus -->
+                    <path id="belarus" class="country" d="M 380 245 L 420 240 L 430 280 L 390 290 Z"/>
+
+                    <!-- Ukraine -->
+                    <path id="ukraine" class="country" d="M 390 290 L 430 280 L 500 300 L 520 350 L 480 380 L 420 370 L 380 340 L 375 310 Z"/>
+
+                    <!-- Moldova -->
+                    <path id="moldova" class="country" d="M 410 320 L 425 315 L 430 340 L 415 345 Z"/>
+
+                    <!-- Poland -->
+                    <path id="poland" class="country" d="M 310 220 L 360 215 L 380 245 L 375 290 L 340 300 L 305 285 L 300 250 Z"/>
+
+                    <!-- Germany -->
+                    <path id="germany" class="country" d="M 260 220 L 300 215 L 310 250 L 305 290 L 280 300 L 250 290 L 245 250 Z"/>
+
+                    <!-- Denmark -->
+                    <path id="denmark" class="country" d="M 270 180 L 295 175 L 300 200 L 285 210 L 265 205 Z"/>
+
+                    <!-- Netherlands -->
+                    <path id="netherlands" class="country" d="M 235 230 L 255 225 L 260 250 L 240 255 Z"/>
+
+                    <!-- Belgium -->
+                    <path id="belgium" class="country" d="M 225 255 L 250 250 L 255 275 L 230 280 Z"/>
+
+                    <!-- Luxembourg -->
+                    <path id="luxembourg" class="country" d="M 240 280 L 252 278 L 254 292 L 242 294 Z"/>
+
+                    <!-- France -->
+                    <path id="france" class="country" d="M 160 280 L 225 270 L 240 320 L 230 380 L 190 400 L 140 380 L 130 320 Z"/>
+
+                    <!-- United Kingdom -->
+                    <path id="uk" class="country" d="M 170 200 L 200 190 L 215 220 L 210 270 L 185 280 L 160 260 L 165 220 Z M 155 180 L 175 175 L 180 195 L 160 200 Z"/>
+
+                    <!-- Ireland -->
+                    <path id="ireland" class="country" d="M 115 210 L 145 200 L 155 235 L 140 260 L 110 255 L 105 225 Z"/>
+
+                    <!-- Spain -->
+                    <path id="spain" class="country" d="M 80 360 L 170 350 L 185 400 L 170 460 L 100 470 L 60 430 L 65 380 Z"/>
+
+                    <!-- Portugal -->
+                    <path id="portugal" class="country" d="M 55 380 L 80 375 L 85 440 L 60 450 Z"/>
+
+                    <!-- Andorra -->
+                    <path id="andorra" class="country" d="M 155 390 L 165 388 L 167 398 L 157 400 Z"/>
+
+                    <!-- Monaco -->
+                    <path id="monaco" class="country" d="M 215 395 L 222 393 L 224 400 L 217 402 Z"/>
+
+                    <!-- Italy -->
+                    <path id="italy" class="country" d="M 260 340 L 295 330 L 310 380 L 330 440 L 310 480 L 280 450 L 270 400 L 250 370 Z M 285 500 L 310 490 L 320 520 L 295 530 Z"/>
+
+                    <!-- San Marino -->
+                    <path id="san-marino" class="country" d="M 288 378 L 296 376 L 298 384 L 290 386 Z"/>
+
+                    <!-- Vatican -->
+                    <path id="vatican" class="country" d="M 283 410 L 289 408 L 291 414 L 285 416 Z"/>
+
+                    <!-- Switzerland -->
+                    <path id="switzerland" class="country" d="M 235 320 L 265 315 L 275 340 L 250 350 L 230 345 Z"/>
+
+                    <!-- Liechtenstein -->
+                    <path id="liechtenstein" class="country" d="M 258 325 L 265 323 L 267 335 L 260 337 Z"/>
+
+                    <!-- Austria -->
+                    <path id="austria" class="country" d="M 270 310 L 320 300 L 335 330 L 305 345 L 270 340 Z"/>
+
+                    <!-- Czech Republic -->
+                    <path id="czechia" class="country" d="M 280 280 L 325 275 L 335 300 L 300 310 L 275 305 Z"/>
+
+                    <!-- Slovakia -->
+                    <path id="slovakia" class="country" d="M 325 290 L 370 285 L 375 310 L 340 315 Z"/>
+
+                    <!-- Hungary -->
+                    <path id="hungary" class="country" d="M 320 315 L 375 310 L 385 345 L 340 355 L 315 345 Z"/>
+
+                    <!-- Slovenia -->
+                    <path id="slovenia" class="country" d="M 295 345 L 320 340 L 325 360 L 300 365 Z"/>
+
+                    <!-- Croatia -->
+                    <path id="croatia" class="country" d="M 300 360 L 340 355 L 350 390 L 310 410 L 285 390 Z"/>
+
+                    <!-- Bosnia and Herzegovina -->
+                    <path id="bosnia" class="country" d="M 320 385 L 350 380 L 360 415 L 330 425 Z"/>
+
+                    <!-- Serbia -->
+                    <path id="serbia" class="country" d="M 355 380 L 390 375 L 400 420 L 365 430 Z"/>
+
+                    <!-- Montenegro -->
+                    <path id="montenegro" class="country" d="M 345 425 L 365 420 L 370 445 L 350 450 Z"/>
+
+                    <!-- Kosovo -->
+                    <path id="kosovo" class="country" d="M 365 430 L 385 425 L 390 450 L 370 455 Z"/>
+
+                    <!-- North Macedonia -->
+                    <path id="north-macedonia" class="country" d="M 370 455 L 400 450 L 405 480 L 375 485 Z"/>
+
+                    <!-- Albania -->
+                    <path id="albania" class="country" d="M 350 455 L 370 450 L 375 495 L 355 505 Z"/>
+
+                    <!-- Greece -->
+                    <path id="greece" class="country" d="M 375 485 L 420 475 L 440 530 L 400 560 L 360 540 L 355 505 Z"/>
+
+                    <!-- Bulgaria -->
+                    <path id="bulgaria" class="country" d="M 400 420 L 450 410 L 460 455 L 415 465 Z"/>
+
+                    <!-- Romania -->
+                    <path id="romania" class="country" d="M 375 340 L 430 330 L 450 380 L 400 395 Z"/>
+
+                    <!-- Turkey (European part) -->
+                    <path id="turkey" class="country" d="M 445 460 L 490 450 L 510 490 L 470 510 Z"/>
+
+                    <!-- Cyprus -->
+                    <path id="cyprus" class="country" d="M 510 520 L 545 515 L 550 540 L 515 545 Z"/>
+
+                    <!-- Malta -->
+                    <path id="malta" class="country" d="M 300 530 L 315 528 L 318 542 L 303 544 Z"/>
+                </svg>
+            </div>
+
+            <div class="countries-list" id="countries-list"></div>
+        </div>
+
+        <div class="results" id="results" style="display: none;">
+            <h2 id="results-title">Quiz Complete!</h2>
+            <p class="final-score">You found <span id="final-score">0</span> / <span id="final-total">0</span> capitals</p>
+            <p class="final-time" id="final-time-display"></p>
+            <button class="mode-btn" id="play-again-btn">Play Again</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
